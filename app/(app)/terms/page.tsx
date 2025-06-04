@@ -22,14 +22,15 @@ export default function TermsPage() {
               1. Agreement to Terms
             </h2>
             <p>
-              By accessing and using Haziq ("the Service"), you accept and agree
-              to be bound by the terms and provision of this agreement. If you
-              do not agree to abide by the above, please do not use this
-              service.
+              By accessing and using Haziq (&quot;the Service&quot;), you accept
+              and agree to be bound by the terms and provision of this
+              agreement. If you do not agree to abide by the above, please do
+              not use this service.
             </p>
             <p className="mt-4">
-              These Terms & Conditions ("Terms") govern your use of our AI
-              chatbot service operated by Haziq ("us", "we", or "our").
+              These Terms & Conditions (&quot;Terms&quot;) govern your use of
+              our AI chatbot service operated by Haziq (&quot;us&quot;,
+              &quot;we&quot;, or &quot;our&quot;).
             </p>
           </section>
 
@@ -114,10 +115,10 @@ export default function TermsPage() {
             <h3 className="text-xl font-medium mb-3">Your Content</h3>
             <p>
               You retain ownership of any content you submit to the Service
-              ("User Content"). However, by submitting User Content, you grant
-              us a non-exclusive, worldwide, royalty-free license to use,
-              modify, and display such content for the purpose of providing and
-              improving the Service.
+              (&quot;User Content&quot;). However, by submitting User Content,
+              you grant us a non-exclusive, worldwide, royalty-free license to
+              use, modify, and display such content for the purpose of providing
+              and improving the Service.
             </p>
 
             <h3 className="text-xl font-medium mb-3 mt-6">Our Content</h3>
@@ -204,11 +205,11 @@ export default function TermsPage() {
 
             <h3 className="text-xl font-medium mb-3">Service Disclaimer</h3>
             <p>
-              The Service is provided on an "AS IS" and "AS AVAILABLE" basis. We
-              expressly disclaim all warranties of any kind, whether express or
-              implied, including but not limited to the implied warranties of
-              merchantability, fitness for a particular purpose, and
-              non-infringement.
+              The Service is provided on an &quot;AS IS&quot; and &quot;AS
+              AVAILABLE&quot; basis. We expressly disclaim all warranties of any
+              kind, whether express or implied, including but not limited to the
+              implied warranties of merchantability, fitness for a particular
+              purpose, and non-infringement.
             </p>
 
             <h3 className="text-xl font-medium mb-3 mt-6">AI Limitations</h3>
@@ -242,7 +243,7 @@ export default function TermsPage() {
               licensee and licensors, and their employees, contractors, agents,
               officers and directors, from and against any and all claims,
               damages, obligations, losses, liabilities, costs or debt, and
-              expenses (including but not limited to attorney's fees).
+              expenses (including but not limited to attorney&apos;s fees).
             </p>
           </section>
 
@@ -282,8 +283,8 @@ export default function TermsPage() {
             <p>
               We reserve the right, at our sole discretion, to modify or replace
               these Terms at any time. If a revision is material, we will try to
-              provide at least 30 days' notice prior to any new terms taking
-              effect.
+              provide at least 30 days&apos; notice prior to any new terms
+              taking effect.
             </p>
             <p className="mt-4">
               By continuing to access or use our Service after those revisions
@@ -312,7 +313,7 @@ export default function TermsPage() {
             </p>
             <div className="bg-muted p-4 rounded-lg mt-4">
               <p>
-                <strong>Email:</strong> legal@haziq.ai
+                <strong>Email:</strong> help@haziq.ai
               </p>
               <p>
                 <strong>Subject:</strong> Terms & Conditions Inquiry

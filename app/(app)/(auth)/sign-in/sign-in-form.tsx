@@ -57,7 +57,7 @@ export function SignInForm() {
       const redirectUrl = searchParams.get("callbackUrl");
       router.push(redirectUrl || "/chat");
       router.refresh();
-    } catch (error) {
+    } catch {
       setError("Invalid email or password");
     }
 
@@ -73,7 +73,7 @@ export function SignInForm() {
         provider,
         redirectUrl: redirectUrl || "/chat",
       });
-    } catch (error) {
+    } catch {
       toast.error(`Failed to sign in with ${provider}. Please try again.`);
     }
     setIsOAuthLoading(null);
@@ -189,7 +189,7 @@ export function SignInForm() {
         </form>
       </Form>
       <p className="text-center text-sm text-muted-foreground">
-        Don't have an account?{" "}
+        Don&apos;t have an account?{" "}
         <Link href="/sign-up" className="text-primary hover:underline">
           Register here
         </Link>

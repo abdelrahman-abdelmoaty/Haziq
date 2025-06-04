@@ -7,6 +7,30 @@ import Link from "next/link";
 import ErrorPage from "@/components/error-page";
 import { createStripeCustomerPortalSession } from "@/server/stripe";
 
+export const dynamic = "force-dynamic";
+
+const getPlanIcon = (planId: string) => {
+  switch (planId) {
+    case "weekly":
+      return <Zap className="h-5 w-5" />;
+    case "monthly":
+      return <Crown className="h-5 w-5" />;
+    default:
+      return <MessageSquare className="h-5 w-5" />;
+  }
+};
+
+const getPlanName = (planId: string) => {
+  switch (planId) {
+    case "weekly":
+      return "Weekly Plan";
+    case "monthly":
+      return "Monthly Plan";
+    default:
+      return "Free Plan";
+  }
+};
+
 export default async function UsagePage() {
   const { usage, error } = await getUserMessageUsage();
   const { url } = await createStripeCustomerPortalSession();
@@ -14,28 +38,6 @@ export default async function UsagePage() {
   if (error || !usage) {
     return <ErrorPage error={error || "Failed to load usage information"} />;
   }
-
-  const getPlanIcon = (planId: string) => {
-    switch (planId) {
-      case "weekly":
-        return <Zap className="h-5 w-5" />;
-      case "monthly":
-        return <Crown className="h-5 w-5" />;
-      default:
-        return <MessageSquare className="h-5 w-5" />;
-    }
-  };
-
-  const getPlanName = (planId: string) => {
-    switch (planId) {
-      case "weekly":
-        return "Weekly Plan";
-      case "monthly":
-        return "Monthly Plan";
-      default:
-        return "Free Plan";
-    }
-  };
 
   const isNearLimit = usage.percentageUsed >= 80;
   const isAtLimit = usage.remainingMessages === 0;

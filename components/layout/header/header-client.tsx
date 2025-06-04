@@ -4,12 +4,12 @@ import Link from "next/link";
 import {
   LogIn,
   UserPlus,
-  User,
   Settings,
   LogOut,
   Sparkles,
   CreditCard,
   MessageSquare,
+  Menu,
 } from "lucide-react";
 import ThemeToggle from "@/components/theme-toggle";
 import ThemeToggleDropdownItem from "@/components/theme-toggle-dropdown-item";
@@ -21,7 +21,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { signOut } from "@/app/(app)/(auth)/actions";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -67,20 +66,22 @@ export function HeaderClient({ session }: { session: ExtendedSession | null }) {
             {session ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Avatar className="h-8 w-8 hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <Button variant="ghost" size="icon">
+                    <Menu className="h-4 w-4" />
+                  </Button>
+                  {/* <Avatar className="h-8 w-8 hover:scale-105 transition-all duration-300 cursor-pointer">
                     <AvatarFallback>
                       <User className="h-4 w-4" />
                     </AvatarFallback>
-                  </Avatar>
+                  </Avatar> */}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
                   <DropdownMenuItem asChild>
                     <Link href="/pricing">
-                      {session?.user?.subscription?.planId === "weekly" &&
-                        "Weekly"}
-                      {session?.user?.subscription?.planId === "monthly" &&
-                        "Monthly"}
-                      {session?.user?.subscription?.planId === "free" && "Free"}
+                      {session?.user?.subscription?.planId === "weekly" ||
+                      session?.user?.subscription?.planId === "monthly"
+                        ? "Pro"
+                        : "Free"}
                       <Sparkles className="h-4 w-4 ms-auto" />
                     </Link>
                   </DropdownMenuItem>

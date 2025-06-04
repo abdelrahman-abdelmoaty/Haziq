@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!
     );
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     return NextResponse.json(
       { error: `Webhook Error: ${error.message}` },
@@ -68,6 +69,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ received: true });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     console.error(error);
     return NextResponse.json(

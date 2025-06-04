@@ -192,7 +192,7 @@ export function SettingsForm({ user }: { user: UserWithAccounts }) {
     setIsLinkingLoading(provider);
     try {
       await linkAccount(provider);
-    } catch (error) {
+    } catch {
       toast.error(`Failed to link ${provider} account. Please try again.`);
       setIsLinkingLoading(null);
     }
@@ -220,7 +220,7 @@ export function SettingsForm({ user }: { user: UserWithAccounts }) {
         toast.success(success);
         router.refresh();
       }
-    } catch (error) {
+    } catch {
       toast.error(`Failed to unlink ${provider} account. Please try again.`);
     }
     setIsLinkingLoading(null);
@@ -319,7 +319,8 @@ export function SettingsForm({ user }: { user: UserWithAccounts }) {
                           />
                         </FormControl>
                         <FormDescription>
-                          Leave blank if you don't want to change your password.
+                          Leave blank if you don&apos;t want to change your
+                          password.
                         </FormDescription>
                         <FormMessage />
                       </FormItem>

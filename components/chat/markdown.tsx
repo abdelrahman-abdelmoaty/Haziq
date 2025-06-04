@@ -8,41 +8,44 @@ import remarkMath from "remark-math";
 import rehypeFormat from "rehype-format";
 
 const components: Partial<Components> = {
-  code: ({ node, children, ...props }) => {
+  code: ({ children, ...props }) => {
     return (
-      <code {...props} className="px-1 py-0.5 rounded-sm bg-muted font-mono text-sm">
+      <code
+        {...props}
+        className="px-1 py-0.5 rounded-sm bg-muted font-mono text-sm"
+      >
         {children}
       </code>
     );
   },
   pre: ({ children }) => <>{children}</>,
-  ol: ({ node, children, ...props }) => {
+  ol: ({ children, ...props }) => {
     return (
       <ol className="my-6 ml-6 list-decimal [&>li]:mt-2" {...props}>
         {children}
       </ol>
     );
   },
-  li: ({ node, children, ...props }) => {
+  li: ({ children, ...props }) => {
     return <li {...props}>{children}</li>;
   },
-  ul: ({ node, children, ...props }) => {
+  ul: ({ children, ...props }) => {
     return (
       <ul className="my-6 ml-6 list-disc [&>li]:mt-2" {...props}>
         {children}
       </ul>
     );
   },
-  strong: ({ node, children, ...props }) => {
+  strong: ({ children, ...props }) => {
     return (
       <strong className="font-medium" {...props}>
         {children}
       </strong>
     );
   },
-  a: ({ node, children, ...props }) => {
+  a: ({ children, ...props }) => {
     return (
-      // @ts-expect-error
+      // @ts-expect-error - Next.js Link component has different prop types than the expected anchor element
       <Link
         className="font-medium text-primary underline underline-offset-4"
         target="_blank"
@@ -53,51 +56,75 @@ const components: Partial<Components> = {
       </Link>
     );
   },
-  h1: ({ node, children, ...props }) => {
+  h1: ({ children, ...props }) => {
     return (
-      <h1 className="scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl" {...props}>
+      <h1
+        className="scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl"
+        {...props}
+      >
         {children}
       </h1>
     );
   },
-  h2: ({ node, children, ...props }) => {
+  h2: ({ children, ...props }) => {
     return (
-      <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0" {...props}>
+      <h2
+        className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0"
+        {...props}
+      >
         {children}
       </h2>
     );
   },
-  h3: ({ node, children, ...props }) => {
+  h3: ({ children, ...props }) => {
     return (
-      <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight" {...props}>
+      <h3
+        className="scroll-m-20 text-2xl font-semibold tracking-tight"
+        {...props}
+      >
         {children}
       </h3>
     );
   },
-  h4: ({ node, children, ...props }) => {
+  h4: ({ children, ...props }) => {
     return (
-      <h4 className="scroll-m-20 text-xl font-semibold tracking-tight" {...props}>
+      <h4
+        className="scroll-m-20 text-xl font-semibold tracking-tight"
+        {...props}
+      >
         {children}
       </h4>
     );
   },
-  h5: ({ node, children, ...props }) => {
+  h5: ({ children, ...props }) => {
     return (
-      <h5 className="scroll-m-20 text-lg font-semibold tracking-tight" {...props}>
+      <h5
+        className="scroll-m-20 text-lg font-semibold tracking-tight"
+        {...props}
+      >
         {children}
       </h5>
     );
   },
-  h6: ({ node, children, ...props }) => {
+  h6: ({ children, ...props }) => {
     return (
-      <h6 className="scroll-m-20 text-base font-semibold tracking-tight" {...props}>
+      <h6
+        className="scroll-m-20 text-base font-semibold tracking-tight"
+        {...props}
+      >
         {children}
       </h6>
     );
   },
 };
 
-const remarkPlugins = [remarkDirective, remarkFrontmatter, remarkGfm, remarkMath, rehypeFormat];
+const remarkPlugins = [
+  remarkDirective,
+  remarkFrontmatter,
+  remarkGfm,
+  remarkMath,
+  rehypeFormat,
+];
 
 const NonMemoizedMarkdown = ({ children }: { children: string }) => {
   return (
@@ -107,4 +134,7 @@ const NonMemoizedMarkdown = ({ children }: { children: string }) => {
   );
 };
 
-export const Markdown = memo(NonMemoizedMarkdown, (prevProps, nextProps) => prevProps.children === nextProps.children);
+export const Markdown = memo(
+  NonMemoizedMarkdown,
+  (prevProps, nextProps) => prevProps.children === nextProps.children
+);

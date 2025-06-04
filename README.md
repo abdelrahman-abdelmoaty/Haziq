@@ -1,1 +1,1 @@
-# haziq
+# Haziq AI Chat

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, RefObject } from "react";
-import { Send, ImagePlus } from "lucide-react";
+import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -82,7 +82,7 @@ export function ChatInputForm({
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
               if (input.trim()) {
-                handleSubmit(e as any);
+                handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
               }
             }
           }}

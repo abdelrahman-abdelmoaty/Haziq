@@ -6,8 +6,6 @@ import {
   User,
   Settings,
   CreditCard,
-  HelpCircle,
-  Shield,
   Home,
   Sparkles,
   ChevronRight,
@@ -16,7 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { format } from "date-fns";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -54,7 +52,7 @@ export function ChatSidebar({
   const formatTimestamp = (date: Date) => {
     try {
       return format(new Date(date), "MMM d, h:mm a");
-    } catch (e) {
+    } catch {
       return "Recent"; // Fallback if date is invalid
     }
   };
@@ -86,7 +84,7 @@ export function ChatSidebar({
         className={`${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         } max-md:fixed md:translate-x-0 w-72 border-r z-50 bg-muted md:bg-muted/20 py-4 flex flex-col h-full transition-transform duration-300 ease-in-out`}
-        onClick={e => e.stopPropagation()}
+        onClick={_e => _e.stopPropagation()}
       >
         <div className="flex justify-between items-center px-4 mb-4 md:mb-10">
           <Link href="/" className="font-goldman font-bold text-4xl">

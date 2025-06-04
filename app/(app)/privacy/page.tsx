@@ -20,11 +20,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl font-semibold mb-4">Introduction</h2>
             <p>
-              Welcome to Haziq ("we," "our," or "us"). We are committed to
-              protecting your privacy and ensuring the security of your personal
-              information. This Privacy Policy explains how we collect, use,
-              disclose, and safeguard your information when you use our AI
-              chatbot service.
+              Welcome to Haziq (&quot;we,&quot; &quot;our,&quot; or
+              &quot;us&quot;). We are committed to protecting your privacy and
+              ensuring the security of your personal information. This Privacy
+              Policy explains how we collect, use, disclose, and safeguard your
+              information when you use our AI chatbot service.
             </p>
           </section>
 
@@ -219,7 +219,9 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">Children's Privacy</h2>
+            <h2 className="text-2xl font-semibold mb-4">
+              Children&apos;s Privacy
+            </h2>
             <p>
               Our service is not intended for children under 13 years of age. We
               do not knowingly collect personal information from children under
@@ -235,8 +237,8 @@ export default function PrivacyPage() {
             <p>
               We may update this Privacy Policy from time to time. We will
               notify you of any changes by posting the new Privacy Policy on
-              this page and updating the "Last updated" date. We encourage you
-              to review this Privacy Policy periodically.
+              this page and updating the &quot;Last updated&quot; date. We
+              encourage you to review this Privacy Policy periodically.
             </p>
           </section>
 
@@ -248,7 +250,7 @@ export default function PrivacyPage() {
             </p>
             <div className="bg-muted p-4 rounded-lg mt-4">
               <p>
-                <strong>Email:</strong> privacy@haziq.ai
+                <strong>Email:</strong> help@haziq.ai
               </p>
               <p>
                 <strong>Subject:</strong> Privacy Policy Inquiry

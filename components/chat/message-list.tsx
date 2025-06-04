@@ -3,9 +3,15 @@
 import { useRef, useEffect } from "react";
 import { ChatMessage } from "./chat-message";
 import { LoadingIndicator } from "./loading-indicator";
-import { Message, type UIMessage } from "ai";
+import { type UIMessage } from "ai";
 
-export function MessageList({ messages, isLoading }: { messages: UIMessage[]; isLoading: boolean }) {
+export function MessageList({
+  messages,
+  isLoading,
+}: {
+  messages: UIMessage[];
+  isLoading: boolean;
+}) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom when messages change

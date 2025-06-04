@@ -118,7 +118,7 @@ export function ChatContainer({
         } else {
           toast.error(errorData.error || "An error occurred");
         }
-      } catch (e) {
+      } catch {
         toast.error("An unexpected error occurred");
       }
     },

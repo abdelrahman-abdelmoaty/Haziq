@@ -80,7 +80,7 @@ export function SignUpForm() {
         provider,
         redirectUrl: redirectUrl || "/chat",
       });
-    } catch (error) {
+    } catch {
       toast.error(`Failed to sign up with ${provider}. Please try again.`);
     } finally {
       setIsOAuthLoading(null);

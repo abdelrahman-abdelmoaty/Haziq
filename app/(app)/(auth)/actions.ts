@@ -2,7 +2,6 @@
 
 import { createUser } from "@/server/user";
 import { signOut as signOutAuth, signIn } from "@/app/(app)/(auth)/auth";
-import { redirect } from "next/navigation";
 
 export async function signUp({
   name,
@@ -41,7 +40,7 @@ export async function signInWithCredentials({
     }
 
     return { success: true };
-  } catch (error) {
+  } catch {
     throw new Error("Invalid email or password");
   }
 }

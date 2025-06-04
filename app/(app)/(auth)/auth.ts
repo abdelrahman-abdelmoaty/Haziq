@@ -24,7 +24,10 @@ export const {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize({ email, password }: any) {
+      async authorize(credentials: Record<string, unknown>) {
+        const email = credentials.email as string;
+        const password = credentials.password as string;
+
         const { user, error } = await getUserByEmailForAuth(email);
         if (!user || error) return null;
         const passwordsMatch = await compare(password, user.password);
@@ -64,7 +67,7 @@ export const {
     },
   },
   callbacks: {
-    async signIn({ user, account, profile }) {
+    async signIn({ user, account }) {
       // Handle account linking for OAuth providers
       if (account && account.provider !== "credentials") {
         // Regular OAuth sign-in or sign-up - check for existing user with same email
@@ -135,7 +138,7 @@ export const {
 
         if (userWithSubscription && !error) {
           // Add subscription to the session user
-          (session.user as any).subscription =
+          (session.user as ExtendedSession["user"]).subscription =
             userWithSubscription.subscription;
         } else {
           // Fallback: try to create subscription if it doesn't exist
@@ -146,13 +149,14 @@ export const {
                 planId: "free",
               },
             });
-            (session.user as any).subscription = newSubscription;
+            (session.user as ExtendedSession["user"]).subscription =
+              newSubscription;
             console.log(
               `✅ Created fallback subscription for user: ${token.id}`
             );
           } catch (error) {
             console.error("❌ Failed to create fallback subscription:", error);
-            (session.user as any).subscription = null;
+            (session.user as ExtendedSession["user"]).subscription = null;
           }
         }
       }

@@ -32,9 +32,9 @@ export default function SupportPage() {
             </AccordionTrigger>
             <AccordionContent>
               Other AI apps charge premium prices for multimodal features
-              (images, voice, etc.) that many users don't need. Haziq strips
-              away the extras and focuses on what matters most - intelligent
-              text conversations at a fraction of the cost.
+              (images, voice, etc.) that many users don&apos;t need. Haziq
+              strips away the extras and focuses on what matters most -
+              intelligent text conversations at a fraction of the cost.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-3">
@@ -58,8 +58,8 @@ export default function SupportPage() {
             <AccordionTrigger>Can I cancel my subscription?</AccordionTrigger>
             <AccordionContent>
               Yes, you can cancel your subscription at any time from your
-              account settings. You'll continue to have access until the end of
-              your billing period.
+              account settings. You&apos;ll continue to have access until the
+              end of your billing period.
             </AccordionContent>
           </AccordionItem>
         </Accordion>

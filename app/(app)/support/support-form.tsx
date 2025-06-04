@@ -5,12 +5,20 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { sendSupportEmail } from "@/lib/actions";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -40,12 +48,22 @@ export function SupportForm() {
     setError(null);
 
     try {
-      // Here you would typically send the data to your API
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulated API call
+      // Create FormData to send to server action
+      const formData = new FormData();
+      formData.append("name", values.name);
+      formData.append("email", values.email);
+      formData.append("message", values.message);
 
-      toast.success("Message sent successfully!");
-      form.reset();
-    } catch (error) {
+      // Call the server action
+      const result = await sendSupportEmail(formData);
+
+      if (result.success) {
+        toast.success(result.message);
+        form.reset();
+      } else {
+        setError(result.message);
+      }
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
@@ -56,7 +74,10 @@ export function SupportForm() {
     <div className="max-w-2xl space-y-6">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold">Contact Support</h1>
-        <p className="text-muted-foreground">Fill out the form below and we'll get back to you as soon as possible.</p>
+        <p className="text-muted-foreground">
+          Fill out the form below and we&apos;ll get back to you as soon as
+          possible.
+        </p>
       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">

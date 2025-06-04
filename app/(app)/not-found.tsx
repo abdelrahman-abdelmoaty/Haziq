@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -33,10 +34,10 @@ export default function NotFound() {
           </CardContent>
           <CardFooter className="flex justify-center gap-4">
             <Button variant="default" asChild>
-              <a href="/">Return Home</a>
+              <Link href="/">Return Home</Link>
             </Button>
             <Button variant="outline" asChild>
-              <a href="/chat">Start Thinking</a>
+              <Link href="/chat">Start Thinking</Link>
             </Button>
           </CardFooter>
         </Card>
