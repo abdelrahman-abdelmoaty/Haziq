@@ -48,6 +48,7 @@ export const {
   pages: {
     signIn: "/sign-in",
   },
+  trustHost: true,
   events: {
     async createUser({ user }) {
       // Create a default subscription for new users (including OAuth users)
