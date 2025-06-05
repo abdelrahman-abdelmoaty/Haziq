@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Libre_Baskerville, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono, DM_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 
-const libreBaskerville = Libre_Baskerville({
-  variable: "--font-libre-baskerville",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${libreBaskerville.variable} ${ibmPlexMono.variable}`}>
+      <body className={`${ibmPlexMono.variable} ${dmSans.className}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

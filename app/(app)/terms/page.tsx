@@ -313,7 +313,7 @@ export default function TermsPage() {
             </p>
             <div className="bg-muted p-4 rounded-lg mt-4">
               <p>
-                <strong>Email:</strong> help@haziq.ai
+                <strong>Email:</strong> help@haziq.app
               </p>
               <p>
                 <strong>Subject:</strong> Terms & Conditions Inquiry
