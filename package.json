@@ -30,6 +30,7 @@
     "@radix-ui/react-slot": "^1.1.2",
     "@radix-ui/react-tooltip": "^1.1.8",
     "@types/nodemailer": "^6.4.17",
+    "@vercel/analytics": "^1.5.0",
     "ai": "^4.3.16",
     "bcrypt-ts": "^6.0.0",
     "bcryptjs": "^3.0.2",
