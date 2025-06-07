@@ -76,7 +76,6 @@ export function ChatSidebar() {
           <Button
             onClick={() => {
               router.push("/chat");
-              router.refresh();
             }}
             className="w-full mb-4 gap-2 shadow-sm hover:shadow-md transition-all"
             variant="default"
