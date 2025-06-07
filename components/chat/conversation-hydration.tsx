@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { useConversationStore } from "./store";
-import { Conversation } from "./types";
+import { useConversationStore } from "../../lib/store";
+import { Conversation } from "../../lib/types";
 
 export function ConversationHydration({
   conversations,
