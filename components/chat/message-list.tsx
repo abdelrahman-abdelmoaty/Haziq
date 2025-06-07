@@ -17,15 +17,13 @@ export function MessageList({
   // Auto-scroll to bottom when messages change
   useEffect(() => {
     if (messagesEndRef.current) {
-      setTimeout(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-      }, 100); // Small delay to ensure content is rendered
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages]);
 
   return (
-    <div className="h-[calc(100vh-180px)] overflow-auto py-6 px-4">
-      <div className="max-w-3xl mx-auto space-y-6">
+    <div className="h-full overflow-auto py-6 px-4">
+      <div className="max-w-4xl mx-auto space-y-6">
         {messages.map((message, index) => (
           <ChatMessage key={index} message={message} />
         ))}

@@ -1,4 +1,5 @@
 import { SupportForm } from "./support-form";
+import { Metadata } from "next";
 import {
   Accordion,
   AccordionContent,
@@ -6,9 +7,32 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Support",
-  description: "Get help with your text-only AI chat experience.",
+  description:
+    "Get help with your AI-powered conversations and features. Find answers to common questions and contact support.",
+  keywords: [
+    "AI support",
+    "help center",
+    "FAQ",
+    "customer service",
+    "technical support",
+  ],
+  openGraph: {
+    title: "Haziq Support - Get Help",
+    description:
+      "Get help with your AI-powered conversations and features. Find answers to common questions and contact support.",
+    url: "https://haziq.app/support",
+    type: "website",
+  },
+  twitter: {
+    title: "Haziq Support - Get Help",
+    description:
+      "Get help with your AI-powered conversations and features. Find answers to common questions and contact support.",
+  },
+  alternates: {
+    canonical: "/support",
+  },
 };
 
 export default function SupportPage() {
@@ -18,31 +42,28 @@ export default function SupportPage() {
         <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
         <Accordion type="single" collapsible>
           <AccordionItem value="item-1">
-            <AccordionTrigger>Why is Haziq text-only?</AccordionTrigger>
+            <AccordionTrigger>What makes Haziq special?</AccordionTrigger>
             <AccordionContent>
-              Haziq focuses on pure text conversations to provide the most
-              affordable AI chat experience. By removing image, voice, and other
-              features, we can offer lower costs while maintaining high-quality
-              thinking and reasoning capabilities.
+              Haziq combines advanced AI technology with intuitive design to
+              provide intelligent conversations, document analysis, and
+              comprehensive assistance. Our platform adapts to your needs while
+              maintaining privacy and security.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-2">
-            <AccordionTrigger>
-              How is Haziq more affordable than other AI apps?
-            </AccordionTrigger>
+            <AccordionTrigger>What features does Haziq offer?</AccordionTrigger>
             <AccordionContent>
-              Other AI apps charge premium prices for multimodal features
-              (images, voice, etc.) that many users don&apos;t need. Haziq
-              strips away the extras and focuses on what matters most -
-              intelligent text conversations at a fraction of the cost.
+              Haziq offers intelligent text conversations, document analysis,
+              image understanding, file uploads, conversation history, and more.
+              We continuously add new features to enhance your AI experience.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-3">
             <AccordionTrigger>How do I get started?</AccordionTrigger>
             <AccordionContent>
               Sign up for an account and choose a subscription plan that suits
-              your needs. Once subscribed, you can immediately start having
-              text-only conversations focused on thinking and reasoning.
+              your needs. Once subscribed, you can immediately start using all
+              available features and having conversations with Haziq.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-4">

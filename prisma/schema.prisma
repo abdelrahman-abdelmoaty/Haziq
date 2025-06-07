@@ -80,10 +80,11 @@ model Conversation {
 }
 
 model Message {
-    id        String   @id @default(cuid())
-    content   String
-    role      String // 'user' or 'assistant'
-    createdAt DateTime @default(now())
+    id          String   @id @default(cuid())
+    content     String
+    role        String // 'user' or 'assistant'
+    attachments Json?    // Store attachment metadata as JSON
+    createdAt   DateTime @default(now())
 
     userId String
     user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)

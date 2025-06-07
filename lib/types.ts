@@ -5,6 +5,12 @@ export interface Message {
   id: string;
   role: string;
   content: string;
+  attachments?: Array<{
+    name: string;
+    contentType: string;
+    size?: number;
+    url?: string;
+  }> | null;
   conversationId: string | null;
   createdAt: Date;
   userId: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, RefObject } from "react";
-import { Send } from "lucide-react";
+import { Send, ImagePlus, Paperclip, X, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -30,6 +30,7 @@ export function ChatInputForm({
   files: FileList | undefined;
   fileInputRef: RefObject<HTMLInputElement | null>;
   setFiles: (files: FileList | undefined) => void;
+  stop: () => void;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -52,6 +53,26 @@ export function ChatInputForm({
   //   }
   // };
 
+  const removeFile = (indexToRemove: number) => {
+    if (files) {
+      const dt = new DataTransfer();
+      for (let i = 0; i < files.length; i++) {
+        if (i !== indexToRemove) {
+          dt.items.add(files[i]);
+        }
+      }
+      setFiles(dt.files.length > 0 ? dt.files : undefined);
+    }
+  };
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes === 0) return "0 Bytes";
+    const k = 1024;
+    const sizes = ["Bytes", "KB", "MB", "GB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  };
+
   return (
     <form
       ref={formRef}
@@ -60,18 +81,47 @@ export function ChatInputForm({
           experimental_attachments: files,
         });
 
-        // Dispatch event to notify usage indicator to refresh
-        window.dispatchEvent(new Event("messageSent"));
-
         setFiles(undefined);
 
         if (fileInputRef && fileInputRef.current) {
           fileInputRef.current.value = "";
         }
       }}
-      className="flex w-full items-end gap-2 max-w-3xl mx-auto"
+      className="flex w-full flex-col gap-2 max-w-4xl mx-auto"
     >
-      <div className="relative w-full max-w-3xl">
+      {/* File preview area */}
+      {files && files.length > 0 && (
+        <div className="flex flex-wrap gap-2 p-2 bg-muted rounded-lg">
+          {Array.from(files).map((file, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-2 bg-secondary rounded-md px-3 py-2 text-sm"
+            >
+              {file.type.startsWith("image/") ? (
+                <ImagePlus className="h-4 w-4 text-muted-foreground" />
+              ) : (
+                <Paperclip className="h-4 w-4 text-muted-foreground" />
+              )}
+              <span className="truncate max-w-32">{file.name}</span>
+              <span className="text-xs text-muted-foreground">
+                ({formatFileSize(file.size)})
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="h-4 w-4 p-0 hover:bg-destructive hover:text-destructive-foreground"
+                onClick={() => removeFile(index)}
+              >
+                <X className="h-3 w-3" />
+                <span className="sr-only">Remove file</span>
+              </Button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="relative w-full max-w-4xl">
         <Textarea
           ref={textareaRef}
           value={input}
@@ -82,16 +132,25 @@ export function ChatInputForm({
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
               if (input.trim()) {
-                handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
+                handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>, {
+                  experimental_attachments: files,
+                });
+
+                setFiles(undefined);
+
+                if (fileInputRef && fileInputRef.current) {
+                  fileInputRef.current.value = "";
+                }
               }
             }
           }}
         />
-        <div className="absolute bottom-2 right-2 flex gap-2">
+        <div className="absolute bottom-2 right-2 flex items-center gap-2">
           <input
             type="file"
             ref={fileInputRef}
-            accept="image/*"
+            accept="image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.xls"
+            multiple
             className="hidden"
             onChange={event => {
               if (event.target.files) {
@@ -99,7 +158,8 @@ export function ChatInputForm({
               }
             }}
           />
-          {/* <TooltipProvider>
+
+          <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -109,31 +169,46 @@ export function ChatInputForm({
                   className="h-8 w-8"
                   onClick={() => fileInputRef?.current?.click()}
                 >
-                  <ImagePlus className="h-4 w-4" />
-                  <span className="sr-only">Upload image</span>
+                  <Paperclip className="h-4 w-4" />
+                  <span className="sr-only">Upload files</span>
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>Upload image</p>
+                <p>Upload files and images</p>
               </TooltipContent>
             </Tooltip>
-          </TooltipProvider> */}
+          </TooltipProvider>
 
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button
-                  type="submit"
-                  size="icon"
-                  disabled={isSubmitting || !input.trim()}
-                  className="h-8 w-8"
-                >
-                  <Send className="h-4 w-4" />
-                  <span className="sr-only">Send</span>
-                </Button>
+                {isSubmitting ? (
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="secondary"
+                    className="h-8 w-8"
+                    onClick={stop}
+                  >
+                    <Square className="h-4 w-4" />
+                    <span className="sr-only">Stop</span>
+                  </Button>
+                ) : (
+                  <Button
+                    type="submit"
+                    size="icon"
+                    disabled={!input.trim()}
+                    className="h-8 w-8"
+                  >
+                    <Send className="h-4 w-4" />
+                    <span className="sr-only">Send</span>
+                  </Button>
+                )}
               </TooltipTrigger>
               <TooltipContent>
-                <p>Send message (Enter)</p>
+                <p>
+                  {isSubmitting ? "Stop generating" : "Send message (Enter)"}
+                </p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>

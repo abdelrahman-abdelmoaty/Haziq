@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="h-full flex flex-col items-center justify-center p-4">
+    <div className="h-full min-h-screen flex flex-col items-center justify-center p-4">
       <div className="pb-48">
         <Card className="max-w-[400px] p-8">
           <CardHeader className="text-center">

@@ -1,8 +1,11 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/app/(app)/(auth)/auth";
-import { ChatContainer } from "@/components/chat/chat-container";
 import { getConversations } from "@/server/conversation";
 import { ExtendedSession } from "@/lib/types";
+import MainChatArea from "@/components/chat/main-chat-area";
+import ErrorPage from "@/components/error-page";
+
+export const dynamic = "force-dynamic";
 
 export default async function ChatPage() {
   const session = (await auth()) as ExtendedSession;
@@ -14,14 +17,8 @@ export default async function ChatPage() {
   const { conversations, error } = await getConversations();
 
   if (error || !conversations) {
-    return <div>{error}</div>;
+    return <ErrorPage error={error || "Failed to fetch conversations"} />;
   }
 
-  return (
-    <ChatContainer
-      session={session}
-      initialConversations={conversations}
-      conversationSlug={null}
-    />
-  );
+  return <MainChatArea conversation={null} />;
 }

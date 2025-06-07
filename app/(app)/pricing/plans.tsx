@@ -33,7 +33,7 @@ export async function Plans() {
           Simple, transparent pricing
         </h1>
         <p className="text-muted-foreground text-lg">
-          Pay for thinking, not extras.
+          Choose the plan that works best for you.
         </p>
       </div>
 
@@ -48,13 +48,11 @@ export async function Plans() {
             <span className="text-muted-foreground">/month</span>
           </div>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center">✓ 25 text messages per day</li>
-            <li className="flex items-center">
-              ✓ Deep reasoning conversations
-            </li>
+            <li className="flex items-center">✓ 25 messages per day</li>
+            <li className="flex items-center">✓ Advanced AI conversations</li>
           </ul>
           <Button asChild className="w-full mt-auto">
-            <Link href="/chat">Start Thinking</Link>
+            <Link href="/chat">Get Started</Link>
           </Button>
         </Card>
 
@@ -70,14 +68,10 @@ export async function Plans() {
             <span className="text-muted-foreground">/week</span>
           </div>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center">✓ 200 text messages per day</li>
-            <li className="flex items-center">
-              ✓ Deep reasoning conversations
-            </li>
-            <li className="flex items-center">✓ Priority text-only support</li>
-            <li className="flex items-center">
-              ✓ Still cheaper than multimodal apps
-            </li>
+            <li className="flex items-center">✓ 200 messages per day</li>
+            <li className="flex items-center">✓ Advanced AI conversations</li>
+            <li className="flex items-center">✓ Priority support</li>
+            <li className="flex items-center">✓ Document analysis features</li>
           </ul>
           <Button className="w-full mt-auto" asChild>
             <span>
@@ -107,13 +101,9 @@ export async function Plans() {
             <span className="text-muted-foreground">/month</span>
           </div>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center">✓ 500 text messages per day</li>
-            <li className="flex items-center">
-              ✓ Deep reasoning conversations
-            </li>
-            <li className="flex items-center">
-              ✓ Maximum affordability vs other AI apps
-            </li>
+            <li className="flex items-center">✓ 500 messages per day</li>
+            <li className="flex items-center">✓ Advanced AI conversations</li>
+            <li className="flex items-center">✓ Full feature access</li>
           </ul>
           <Button
             className="w-full mt-auto"

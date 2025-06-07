@@ -2,12 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/app/(app)/(auth)/auth";
 import { prisma } from "@/lib/db";
 import { openai } from "@ai-sdk/openai";
-import { streamText } from "ai";
+import { streamText, convertToCoreMessages } from "ai";
 import { saveChat } from "@/server/chat";
 import { getUserById } from "@/server/user";
 import { canSendMessage } from "@/server/usage";
 
-const model = openai("gpt-4o-mini");
+const model = openai("gpt-4o");
 
 export async function POST(req: NextRequest) {
   try {
@@ -70,12 +70,28 @@ export async function POST(req: NextRequest) {
     }
 
     // Save user message to database
+    const lastMessage = messages[messages.length - 1];
     await prisma.message.create({
       data: {
-        content: messages[messages.length - 1].content,
+        content: lastMessage.content,
         role: "user",
         userId: user.id,
         conversationId: conversation.id,
+        attachments: lastMessage.experimental_attachments
+          ? lastMessage.experimental_attachments.map(
+              (attachment: {
+                name: string;
+                contentType: string;
+                size: number;
+                url: string;
+              }) => ({
+                name: attachment.name,
+                contentType: attachment.contentType,
+                size: attachment.size,
+                url: attachment.url,
+              })
+            )
+          : null,
       },
     });
 
@@ -85,12 +101,12 @@ export async function POST(req: NextRequest) {
       messages: [
         {
           role: "system",
-          content: "You are a helpful assistant. You are Haziq AI chat app.",
+          content:
+            "You are a helpful assistant. You are Haziq AI chat app. When users send images or files, analyze them and provide helpful responses about the content.",
         },
-        ...messages,
+        ...convertToCoreMessages(messages),
       ],
       onFinish: async message => {
-        console.log("message", message.text);
         await saveChat({
           conversationId: conversation.id,
           content: message.text,

@@ -39,23 +39,20 @@ export default function TermsPage() {
               2. Description of Service
             </h2>
             <p>
-              Haziq is a text-only AI chat service focused on thinking and
-              reasoning conversations. Our service provides an affordable
-              alternative to multimodal AI apps by concentrating exclusively on
-              intelligent text-based interactions without images, voice, or
-              other features.
+              Haziq is an AI-powered chat application that provides intelligent
+              conversations, document analysis, and comprehensive assistance.
+              Our service combines advanced AI technology with user-friendly
+              design to help with various tasks and inquiries.
             </p>
             <p className="mt-4">
               The Service may include various features such as:
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>
-                Text-only chat conversations focused on thinking and reasoning
-              </li>
-              <li>Affordable pricing compared to multimodal AI services</li>
+              <li>AI-powered conversations and intelligent assistance</li>
+              <li>Document analysis and file processing capabilities</li>
               <li>Personalized responses based on conversation history</li>
               <li>Account management and settings</li>
-              <li>Premium text-only features and subscriptions</li>
+              <li>Premium features and subscription plans</li>
             </ul>
           </section>
 
