@@ -5,12 +5,8 @@ import { notFound } from "next/navigation";
 export default async function MainChatAreaServer({
   conversationSlug,
 }: {
-  conversationSlug: string | null;
+  conversationSlug: string;
 }) {
-  if (!conversationSlug) {
-    return <MainChatArea conversation={null} />;
-  }
-
   const { conversation, error } = await getConversation(conversationSlug);
 
   if (error || !conversation) {
