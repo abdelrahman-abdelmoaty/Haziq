@@ -128,6 +128,7 @@ export function ChatInputForm({
           onChange={handleInputChange}
           placeholder="Type your message..."
           className="min-h-[80px] pr-24 resize-none focus-visible:ring-1 focus-visible:ring-offset-0 border-muted"
+          disabled={isSubmitting}
           onKeyDown={e => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
@@ -168,6 +169,7 @@ export function ChatInputForm({
                   variant="outline"
                   className="h-8 w-8"
                   onClick={() => fileInputRef?.current?.click()}
+                  disabled={isSubmitting}
                 >
                   <Paperclip className="h-4 w-4" />
                   <span className="sr-only">Upload files</span>

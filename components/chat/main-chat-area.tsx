@@ -98,7 +98,6 @@ export default function MainChatArea({
 
   const handlePromptSelect = (prompt: string) => {
     setInput(prompt);
-    handleSubmit();
   };
 
   const isSubmitting = status === "streaming" || status === "submitted";

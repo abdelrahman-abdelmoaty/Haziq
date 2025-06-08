@@ -110,7 +110,7 @@ export function ChatMessage({ message }: { message: UIMessage }) {
           "rounded-lg px-4 py-3 md:max-w-[85%] max-md:w-full",
           message.role === "user"
             ? "bg-primary/10 text-primary-foreground"
-            : "bg-muted shadow-sm"
+            : "bg-muted"
         )}
       >
         {/* Display attachments if present */}
