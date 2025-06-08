@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <div className="max-w-2xl mx-auto py-10 space-y-10">
+    <div className="max-w-2xl mx-auto py-10 space-y-10 container">
       <div>
         <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
         <Accordion type="single" collapsible>

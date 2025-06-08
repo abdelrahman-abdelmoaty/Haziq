@@ -90,7 +90,7 @@ export function ChatMessage({ message }: { message: UIMessage }) {
   return (
     <div
       className={cn(
-        "flex gap-4 text-sm animate-in fade-in",
+        "flex max-md:flex-col gap-x-4 gap-y-2 text-sm animate-in fade-in",
         message.role === "user" ? "justify-end" : "justify-start"
       )}
     >
@@ -100,9 +100,14 @@ export function ChatMessage({ message }: { message: UIMessage }) {
         </div>
       )}
 
+      {message.role === "user" && (
+        <div className="max-md:self-end h-8 w-8 md:order-last bg-secondary text-secondary-foreground rounded-full flex items-center justify-center">
+          <User className="h-4 w-4" />
+        </div>
+      )}
       <div
         className={cn(
-          "rounded-lg px-4 py-3 max-w-[85%]",
+          "rounded-lg px-4 py-3 md:max-w-[85%] max-md:w-full",
           message.role === "user"
             ? "bg-primary/10 text-primary-foreground"
             : "bg-muted shadow-sm"
@@ -120,12 +125,6 @@ export function ChatMessage({ message }: { message: UIMessage }) {
         {/* Display message content */}
         {message.content && <Markdown>{message.content}</Markdown>}
       </div>
-
-      {message.role === "user" && (
-        <div className="h-8 w-8 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center">
-          <User className="h-4 w-4" />
-        </div>
-      )}
     </div>
   );
 }

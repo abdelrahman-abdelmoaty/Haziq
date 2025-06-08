@@ -129,7 +129,7 @@ export function ConversationItem({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity ml-2 flex-shrink-0"
+                  className="h-6 w-6 p-0 md:opacity-0 group-hover:opacity-100 transition-opacity ml-2 flex-shrink-0"
                 >
                   <MoreVertical className="h-3 w-3" />
                 </Button>
