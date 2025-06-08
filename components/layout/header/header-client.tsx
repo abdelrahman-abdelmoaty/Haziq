@@ -131,13 +131,13 @@ export function HeaderClient({ session }: { session: ExtendedSession | null }) {
                 <Button asChild variant="outline">
                   <Link href="/sign-in">
                     Sign In
-                    <LogIn className="h-4 w-4 ml-2" />
+                    <LogIn className="h-4 w-4 ml-2 max-md:hidden" />
                   </Link>
                 </Button>
                 <Button asChild variant="default">
                   <Link href="/sign-up">
                     Sign Up
-                    <UserPlus className="h-4 w-4 ml-2" />
+                    <UserPlus className="h-4 w-4 ml-2 max-md:hidden" />
                   </Link>
                 </Button>
               </>
