@@ -4,7 +4,7 @@ import { Sun, Moon } from "lucide-react";
 import { DropdownMenuItem } from "./ui/dropdown-menu";
 
 export default function ThemeToggleDropdownItem() {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, systemTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -15,15 +15,17 @@ export default function ThemeToggleDropdownItem() {
     return null;
   }
 
+  const currentTheme = theme === "system" ? systemTheme : theme;
+
   return (
     <DropdownMenuItem
       onClick={e => {
-        setTheme(theme === "dark" ? "light" : "dark");
+        setTheme(currentTheme === "dark" ? "light" : "dark");
         e.preventDefault();
       }}
     >
       <span className="capitalize">{theme}</span>
-      {theme === "dark" ? (
+      {currentTheme === "dark" ? (
         <Sun className="h-4 w-4 ms-auto" />
       ) : (
         <Moon className="h-4 w-4 ms-auto" />
