@@ -75,8 +75,8 @@ export function SignInForm() {
       });
     } catch {
       toast.error(`Failed to sign in with ${provider}. Please try again.`);
+      setIsOAuthLoading(null);
     }
-    setIsOAuthLoading(null);
   }
 
   return (
