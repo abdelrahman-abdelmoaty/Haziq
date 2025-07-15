@@ -3,6 +3,7 @@
 import { updateUser, addPasswordToUser } from "@/server/user";
 import { unlinkUserAccount } from "@/server/account";
 import { signIn } from "@/app/(app)/(auth)/auth";
+import { deleteAllConversations } from "@/server/conversation";
 
 export async function updateSettings({
   name,
@@ -69,4 +70,14 @@ export async function addCredentials({
   }
 
   return { user, success: "Password added successfully" };
+}
+
+export async function removeAllConversations() {
+  const { success, error } = await deleteAllConversations();
+
+  if (error) {
+    return { error };
+  }
+
+  return { success: success || "All conversations deleted successfully" };
 }

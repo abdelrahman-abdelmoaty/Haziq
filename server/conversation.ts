@@ -118,3 +118,24 @@ export const deleteConversation = async (conversationId: string) => {
     return { error: "Failed to delete conversation" };
   }
 };
+
+export const deleteAllConversations = async () => {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      return { error: "Unauthorized" };
+    }
+
+    // Delete all conversations for the user (messages will be deleted automatically due to CASCADE)
+    await prisma.conversation.deleteMany({
+      where: {
+        userId: session.user.id,
+      },
+    });
+
+    return { success: "All conversations deleted successfully" };
+  } catch (error) {
+    console.error("Failed to delete all conversations:", error);
+    return { error: "Failed to delete all conversations" };
+  }
+};

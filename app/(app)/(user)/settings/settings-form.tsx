@@ -4,7 +4,7 @@ import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Github, Mail, AlertCircle, Unlink } from "lucide-react";
+import { Github, Mail, AlertCircle, Unlink, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,12 +26,24 @@ import {
 } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import {
   updateSettings,
   linkAccount,
   unlinkAccount,
   addCredentials,
+  removeAllConversations,
 } from "./actions";
 import { UserWithAccounts } from "@/lib/types";
 import { useRouter } from "next/navigation";
@@ -112,6 +124,7 @@ export function SettingsForm({ user }: { user: UserWithAccounts }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isLinkingLoading, setIsLinkingLoading] = useState<string | null>(null);
   const [showAddCredentials, setShowAddCredentials] = useState(false);
+  const [isDeletingConversations, setIsDeletingConversations] = useState(false);
 
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsFormSchema),
@@ -224,6 +237,24 @@ export function SettingsForm({ user }: { user: UserWithAccounts }) {
       toast.error(`Failed to unlink ${provider} account. Please try again.`);
     }
     setIsLinkingLoading(null);
+  }
+
+  async function handleRemoveAllConversations() {
+    setIsDeletingConversations(true);
+    
+    try {
+      const { error, success } = await removeAllConversations();
+      if (error) {
+        toast.error(error);
+      } else if (success) {
+        toast.success(success);
+        router.refresh();
+      }
+    } catch {
+      toast.error("Failed to delete conversations. Please try again.");
+    }
+    
+    setIsDeletingConversations(false);
   }
 
   return (
@@ -495,6 +526,58 @@ export function SettingsForm({ user }: { user: UserWithAccounts }) {
               </AlertDescription>
             </Alert>
           )}
+        </CardContent>
+      </Card>
+
+      {/* Data Management */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Data Management</CardTitle>
+          <CardDescription>
+            Manage your conversation history and data.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between p-4 border rounded-lg border-destructive/20">
+            <div className="flex items-center space-x-3">
+              <Trash2 className="h-5 w-5 text-destructive" />
+              <div>
+                <p className="font-medium text-destructive">Delete All Conversations</p>
+                <p className="text-sm text-muted-foreground">
+                  Permanently remove all your conversation history
+                </p>
+              </div>
+            </div>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  disabled={isDeletingConversations}
+                >
+                  {isDeletingConversations ? "Deleting..." : "Delete All"}
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action cannot be undone. This will permanently delete all your conversations and remove all your conversation history from our servers.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={handleRemoveAllConversations}
+                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                    disabled={isDeletingConversations}
+                  >
+                    {isDeletingConversations ? "Deleting..." : "Delete All Conversations"}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
         </CardContent>
       </Card>
 
