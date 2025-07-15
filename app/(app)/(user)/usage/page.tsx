@@ -6,6 +6,8 @@ import { MessageSquare, Crown, Zap, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import ErrorPage from "@/components/error-page";
 import { createStripeCustomerPortalSession } from "@/server/stripe";
+import { auth } from "@/app/(app)/(auth)/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +34,12 @@ const getPlanName = (planId: string) => {
 };
 
 export default async function UsagePage() {
+  const session = await auth();
+
+  if (!session?.user) {
+    redirect("/sign-in");
+  }
+
   const { usage, error } = await getUserMessageUsage();
   const { url } = await createStripeCustomerPortalSession();
 
