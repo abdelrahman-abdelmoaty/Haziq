@@ -1,7 +1,6 @@
 # 🤖 Haziq - AI Chat Assistant
 
-<img width="2880" height="1978" alt="screencapture-haziq-app-2025-07-15-18_43_33" src="https://github.com/user-attachments/assets/51eca41d-e0e5-4402-a535-0a4a965b4958" />
-
+![Haziq Banner]([https://github.com/user-attachments/assets/25ecf646-7854-44e5-ab41-9184572fdb4f](https://github.com/user-attachments/assets/51eca41d-e0e5-4402-a535-0a4a965b4958))
 
 > Modern AI-powered chat application built with Next.js 15, featuring intelligent conversations, document analysis, and file upload capabilities with secure authentication.
 
